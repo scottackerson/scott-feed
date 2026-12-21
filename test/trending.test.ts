@@ -124,7 +124,7 @@ describe('scoring signals', () => {
   });
 
   it('keeps position for popularity-ordered feeds', () => {
-    const items = Array.from({ length: 10 }, (_, i) => story('reddit', `Post number ${i} words`, 1));
+    const items = Array.from({ length: 10 }, (_, i) => story('ranked', `Post number ${i} words`, 1));
     const out = buildTrending([{ hasScore: false, rankedFeed: true, items }], 10, NOW);
     expect(out[0].item.title).toBe('Post number 0 words');
     expect(out[0].heat).toBeGreaterThan(out[9].heat);
