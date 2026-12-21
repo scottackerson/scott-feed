@@ -17,7 +17,7 @@ The app holds **no state**: no accounts, cookies, local storage or database. All
 
 ## 2. Goals
 
-1. **One place for tech news.** A single page replaces visiting HN, Lobsters, Reddit, GitHub Trending and similar sites one by one.
+1. **One place for tech news.** A single page replaces visiting HN, Lobsters, GitHub Trending and similar sites one by one.
 2. **Fast everywhere.** The page loads in under 1 second on a mid-range phone over 4G.
 3. **Configurable without state.** Show/hide and reorder cards and set item counts, all through URL parameters.
 4. **$0 to run.** Fits within Vercel's Hobby tier and the free tiers of every source.
@@ -47,7 +47,7 @@ The app holds **no state**: no accounts, cookies, local storage or database. All
 | US-1 | reader | see top stories from each source in its own card | I can scan by source |
 | US-2 | reader | see a Trending card mixing the hottest stories across all sources | I can catch the biggest stories fast |
 | US-3 | reader | click a story and have it open in a new tab | I don't lose my dashboard |
-| US-4 | reader | jump to the discussion thread (HN/Reddit/Lobsters comments) | I can read the conversation |
+| US-4 | reader | jump to the discussion thread (HN/Lobsters comments) | I can read the conversation |
 | US-5 | reader | hide cards I don't care about and reorder the rest | the page fits my interests |
 | US-6 | reader | choose how many items each card shows | I control density |
 | US-7 | reader | bookmark my configured view | my settings come back without storage |
@@ -57,20 +57,18 @@ The app holds **no state**: no accounts, cookies, local storage or database. All
 
 ## 5. Sources (v1)
 
-All sources are curated in code. Six were added after launch (Techmeme, r/LocalLLaMA, HF Daily Papers, Tildes, Simon Willison, The New Stack). Each is fetched **server-side only**, never from the browser.
+All sources are curated in code. Six were added after launch (Techmeme, r/LocalLLaMA, HF Daily Papers, Tildes, Simon Willison, The New Stack). All Reddit cards (`reddit`, `localllama`, `redditnews`, `reddit3d`) were removed in December 2026 after Reddit took away its API access. Each is fetched **server-side only**, never from the browser.
 
 | ID | Source | Method | Native score | Discussion link | Notes / risk |
 |---|---|---|---|---|---|
 | `hn` | Hacker News | Algolia API `search?tags=front_page` for stories, official `topstories.json` for rank order | points | ✅ | Free, reliable. Falls back to points order if ranking fails. Optional **momentum** order (`sort.hn=momentum`): Algolia `search?tags=story` for the last 24h with ≥10 points, ranked by points ÷ (hours since posting + 1) |
 | `lobsters` | Lobsters | `https://lobste.rs/hottest.json` | score | ✅ | Free, reliable |
-| `reddit` | Reddit (r/programming, r/technology, r/webdev, r/MachineLearning) | Subreddit `.rss` / `.json` | upvotes (JSON only) | ✅ | **Risk:** Reddit often blocks datacenter IPs (403/429). Fail gracefully; may need OAuth app credentials (free) via env vars |
 | `github` | GitHub Trending | Scrape `github.com/trending` HTML | stars today | ❌ | **Risk:** no official API; markup can change |
 | `producthunt` | Product Hunt | RSS feed | — | ✅ | RSS has no votes; rank by recency |
 | `devto` | dev.to | `https://dev.to/api/articles?top=1` | reactions | ✅ | Free, reliable |
 | `bluesky` | Bluesky (tech feed) | Public AppView `app.bsky.feed.getFeed` on a curated tech feed | likes + reposts | ✅ (post) | Unauthenticated public API |
 | `mastodon` | Mastodon trending links | `mastodon.social/api/v1/trends/links` | shares (history) | ❌ | Free, public |
 | `techmeme` | Techmeme | RSS; original article URL taken from the description | — | ✅ (Techmeme page) | Editor-curated; Trending weight 0.7 |
-| `localllama` | r/LocalLLaMA | Subreddit `.rss` | — | ✅ | Same risks as `reddit` |
 | `hfpapers` | Hugging Face Daily Papers | `https://huggingface.co/api/daily_papers` (JSON) | upvotes | ✅ (HF page) | Links to arXiv; Trending weight 0.6 |
 | `tildes` | Tildes ~tech | Atom `https://tildes.net/~tech/topics.atom` | votes | ✅ | Small community, low volume |
 | `simonw` | Simon Willison's Weblog | Atom `https://simonwillison.net/atom/everything/` | — | ❌ | A few posts per day |
@@ -79,7 +77,7 @@ All sources are curated in code. Six were added after launch (Techmeme, r/LocalL
 | `verge` | The Verge | RSS/Atom | — | ❌ | Rank by recency |
 | `ars` | Ars Technica | RSS | — | ❌ | Rank by recency |
 
-The exact subreddit list, Bluesky feed URI and per-source item caps are constants in each source's module and can be changed with a one-line PR.
+The exact Bluesky feed URI and per-source item caps are constants in each source's module and can be changed with a one-line PR.
 
 ## 6. Functional requirements
 
@@ -105,7 +103,7 @@ The exact subreddit list, Bluesky feed URI and per-source item caps are constant
 - **FR-11** Trending blends items from all **enabled** sources in the current section.
 - **FR-12** Duplicates are collapsed by **normalized URL**: lowercase host, `www.` removed, tracking parameters (`utm_*`, `ref`, `fbclid`, etc.) removed, trailing slash removed. Stories from different sources are also collapsed when their headlines closely match: at least 4 meaningful words in common, Jaccard similarity of at least 0.5, and published within 48 hours. Two articles from one source are never collapsed. A collapsed item shows a badge for each source it appeared on.
 - **FR-13** Ranking uses a normalized "heat" score:
-  - **Per-source normalization:** each item's native score becomes a percentile within its own source (0–1). Feeds with no scores but a real popularity order (Reddit "hot") use their position. Other feeds are ordered only by time, so they all get a baseline of 0.75. Lists under 10 stories are pulled toward the middle (0.5), so topping a short list counts for less.
+  - **Per-source normalization:** each item's native score becomes a percentile within its own source (0–1). Feeds with no scores but a real popularity order (e.g. a front-page list) use their position. Other feeds are ordered only by time, so they all get a baseline of 0.75. Lists under 10 stories are pulled toward the middle (0.5), so topping a short list counts for less.
   - **Source weight:** 1.0 for scored sources and 0.5 for unscored ones by default. Noisy sources can lower it (Bluesky and Mastodon use 0.4, dev.to 0.6).
   - **Time decay:** `heat = percentile × weight / (1 + age_hours / 12)`. Sources without dates (GitHub Trending) use an assumed age of 12h.
   - **Cross-source boost:** a story's heat is multiplied by `1 + 0.5 × extra`, where `extra` is the coverage beyond its strongest publisher. Feeds from one organization (`Source.publisher`) count once, and social sources count as 0.4.
@@ -197,7 +195,7 @@ The URL is the only configuration. There are no cookies or storage. If parameter
 - **NFR-12** All external titles and text are escaped. No source HTML is rendered.
 - **NFR-13** Only `http:` and `https:` item URLs are allowed; anything else is dropped.
 - **NFR-14** A strict Content Security Policy (`default-src 'self'`; no inline scripts except hashed ones).
-- **NFR-15** Optional API credentials (e.g. Reddit OAuth) come from environment variables only and are never committed. `.env.example` documents them.
+- **NFR-15** Optional API credentials (e.g. an OAuth app) come from environment variables only and are never committed. `.env.example` documents them.
 
 ### 7.6 Cost
 
@@ -213,7 +211,7 @@ Browser ──GET /?cards=…&n=…──▶ Vercel Edge CDN (cached per canonic
                                    │ parallel, per-source cached
           ┌───────────┬────────────┼────────────┬───────────┐
           ▼           ▼            ▼            ▼           ▼
-        HN API   Lobsters JSON  Reddit RSS  GitHub HTML  RSS feeds …
+        HN API   Lobsters JSON  dev.to JSON  GitHub HTML  RSS feeds …
 ```
 
 - **Framework:** **Astro** (TypeScript) with `@astrojs/vercel` in server output mode. It ships zero JavaScript by default, server-renders the page, and is easy for contributors. Small interactive extras (copy link, drag reorder) are optional `<script>` islands.
@@ -258,7 +256,7 @@ Browser ──GET /?cards=…&n=…──▶ Vercel Edge CDN (cached per canonic
 ## 10. Release plan
 
 ### v1 — today
-- All 11 sources in section 5, with Reddit fault-tolerant.
+- All 11 launch sources, each failing gracefully.
 - Source cards + Trending card with dedupe and heat ranking.
 - URL configuration (`cards`, `n`, `n.<id>`, `window`) and a no-JavaScript Customize form.
 - Responsive layout, mobile swipe, dark mode, PWA manifest.
@@ -267,7 +265,6 @@ Browser ──GET /?cards=…&n=…──▶ Vercel Edge CDN (cached per canonic
 
 ### v1.1 — next
 - Drag-and-drop reordering in the Customize panel.
-- Reddit OAuth fallback if the unauthenticated feeds keep getting blocked.
 - More sources based on community requests (e.g. Lemmy, Techmeme, Slashdot).
 
 ### Later / maybe
@@ -279,7 +276,6 @@ Browser ──GET /?cards=…&n=…──▶ Vercel Edge CDN (cached per canonic
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Reddit blocks Vercel IPs | Reddit card empty | Graceful card failure; RSS first, then JSON; optional free OAuth app via env vars |
 | GitHub Trending markup changes | Card breaks | Fixture tests catch parser drift; card degrades gracefully |
 | Source rate limits | Temporary blank cards | 10-minute caching keeps request volume low regardless of traffic |
 | Many URL parameter combinations fragment the CDN cache | More cold renders | Canonical params (FR-19); per-source data is cached separately, so a cold page render is still cheap |

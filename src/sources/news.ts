@@ -1,8 +1,7 @@
 /**
- * General news. Publisher RSS feeds offered for syndication, plus the largest
- * Reddit news communities. We show headlines and link to the original article.
+ * General news. Publisher RSS feeds offered for syndication. We show headlines
+ * and link to the original article.
  */
-import { redditSource } from './reddit';
 import { rssSource } from './rss';
 
 export const nyt = rssSource({
@@ -68,12 +67,4 @@ export const aljazeera = rssSource({
   about: 'Al Jazeera is an international news network based in Doha, Qatar, founded in 1996.',
   homepage: 'https://www.aljazeera.com/',
   feedUrl: 'https://www.aljazeera.com/xml/rss/all.xml',
-});
-
-export const redditNews = redditSource({
-  id: 'redditnews',
-  name: 'Reddit News',
-  code: 'RDT',
-  aboutCard: 'This card combines r/news and r/worldnews.',
-  subreddits: ['news', 'worldnews'],
 });

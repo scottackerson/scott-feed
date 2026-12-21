@@ -64,7 +64,7 @@ export interface Source {
    * card's info button. Required so every card can explain itself.
    */
   sortDescription: string;
-  /** Unscored, but the feed's order does reflect popularity (e.g. Reddit "hot"). */
+  /** Unscored, but the feed's order does reflect popularity (e.g. a "hot" or front-page list). */
   rankedFeed?: boolean;
   /** Groups feeds from one organization, so they count once when stories are boosted for coverage. */
   publisher?: string;

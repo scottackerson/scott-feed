@@ -1,6 +1,6 @@
 # scott-feed
 
-A fast, cookie-free dashboard of what's trending, organized into topic sections: Tech at `/`, plus `/news`, `/politics`, `/healthcare`, `/sports` and `/3d-printing`. The Tech section covers Hacker News, Lobsters, Techmeme, Reddit, r/LocalLLaMA, GitHub Trending, Hugging Face Daily Papers, Product Hunt, dev.to, Tildes, Bluesky, Mastodon, Simon Willison, TechCrunch, The Verge, Ars Technica and The New Stack, all on one page.
+A fast, cookie-free dashboard of what's trending, organized into topic sections: Tech at `/`, plus `/news`, `/politics`, `/healthcare`, `/sports` and `/3d-printing`. The Tech section covers Hacker News, Lobsters, Techmeme, GitHub Trending, Hugging Face Daily Papers, Product Hunt, dev.to, Tildes, Bluesky, Mastodon, Simon Willison, TechCrunch, The Verge, Ars Technica and The New Stack, all on one page.
 
 - **One card per source**, plus a **Trending** card per section that blends and dedupes the hottest stories in that section.
 - **Stateless.** No accounts, cookies or local storage. Your configuration lives in the URL, so just bookmark it.
@@ -26,9 +26,9 @@ Example: `/?cards=trending,hn,github&n=15&n.trending=30`
 
 All settings stay in the URL when you switch section tabs, so one bookmark holds your whole setup. `n.trending` applies to every section's Trending card.
 
-Tech card IDs: `trending`, `hn`, `lobsters`, `techmeme`, `reddit`, `localllama`, `github`, `hfpapers`, `producthunt`, `devto`, `tildes`, `bluesky`, `mastodon`, `simonw`, `techcrunch`, `verge`, `ars`, `newstack`.
+Tech card IDs: `trending`, `hn`, `lobsters`, `techmeme`, `github`, `hfpapers`, `producthunt`, `devto`, `tildes`, `bluesky`, `mastodon`, `simonw`, `techcrunch`, `verge`, `ars`, `newstack`.
 
-News card IDs: `trending`, `nyt`, `npr`, `bbc`, `guardian`, `cbs`, `fox`, `aljazeera`, `redditnews`.
+News card IDs: `trending`, `nyt`, `npr`, `bbc`, `guardian`, `cbs`, `fox`, `aljazeera`.
 
 Politics card IDs: `trending`, `memeorandum`, `politico`, `thehill`, `rollcall`, `guardianpolitics`, `motherjones`, `thenation`, `foxpolitics`, `nationalreview`, `examiner`.
 
@@ -36,7 +36,7 @@ Healthcare card IDs: `trending`, `healthcaredive`, `beckerspayer`, `beckershospi
 
 Sports card IDs: `trending`, `nfl`, `nba`, `mlb`, `nhl`, `soccer`, `yahoosports`, `bbcsport`, `guardiansport`.
 
-3D Printing card IDs: `trending`, `3dprintcom`, `3dpi`, `tct`, `reddit3d`.
+3D Printing card IDs: `trending`, `3dprintcom`, `3dpi`, `tct`.
 
 ## Quick start
 

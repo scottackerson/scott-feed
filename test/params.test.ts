@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { countFor, offSectionFields, parseForm, parseParams, toQuery } from '../src/lib/params';
 
-const ALL = ['trending', 'hn', 'lobsters', 'reddit'];
+const ALL = ['trending', 'hn', 'lobsters', 'github'];
 const SORTS = { hn: { default: 'front', others: ['momentum'] } };
 const p = (q: string) => new URLSearchParams(q);
 
@@ -23,7 +23,7 @@ describe('parseParams', () => {
     const cfg = parseParams(p('n=1000&n.hn=1'), ALL);
     expect(cfg.n).toBe(50);
     expect(countFor(cfg, 'hn')).toBe(5);
-    expect(countFor(cfg, 'reddit')).toBe(50);
+    expect(countFor(cfg, 'github')).toBe(50);
   });
 });
 
@@ -40,7 +40,7 @@ describe('toQuery', () => {
   });
 
   it('round-trips', () => {
-    const q = 'cards=reddit,hn&n=15&n.reddit=40';
+    const q = 'cards=github,hn&n=15&n.github=40';
     expect(toQuery(parseParams(p(q), ALL), ALL)).toBe(q);
   });
 });

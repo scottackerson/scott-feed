@@ -12,7 +12,7 @@ import github from './github';
 import hn from './hn';
 import lobsters from './lobsters';
 import mastodon from './mastodon';
-import { aljazeera, bbc, cbs, fox, guardian, npr, nyt, redditNews } from './news';
+import { aljazeera, bbc, cbs, fox, guardian, npr, nyt } from './news';
 import producthunt from './producthunt';
 import hfpapers from './hfpapers';
 import {
@@ -42,10 +42,9 @@ import {
   thehill,
   thenation,
 } from './politics';
-import { printingIndustry, reddit3d, tct, threedprint } from './printing';
+import { printingIndustry, tct, threedprint } from './printing';
 import { bbcSport, espnMlb, espnNba, espnNfl, espnNhl, espnSoccer, espnTop, guardianSport, yahooSports } from './sports';
 import { ars, newstack, techcrunch, verge } from './publishers';
-import reddit, { localllama } from './reddit';
 import simonw from './simonw';
 import techmeme from './techmeme';
 import tildes from './tildes';
@@ -54,8 +53,6 @@ const TECH_SOURCES: Source[] = [
   hn,
   lobsters,
   techmeme,
-  reddit,
-  localllama,
   github,
   hfpapers,
   producthunt,
@@ -85,7 +82,7 @@ export const SECTIONS: Section[] = [
     name: 'News',
     title: 'scott-feed: trending news',
     description: "A fast, stateless dashboard of today's top news.",
-    sources: [nyt, npr, bbc, guardian, cbs, fox, aljazeera, redditNews],
+    sources: [nyt, npr, bbc, guardian, cbs, fox, aljazeera],
   },
   {
     slug: 'politics',
@@ -126,8 +123,8 @@ export const SECTIONS: Section[] = [
     slug: '3d-printing',
     name: '3D Printing',
     title: 'scott-feed: trending 3D printing news',
-    description: 'A fast, stateless dashboard of 3D printing news and community posts.',
-    sources: [threedprint, printingIndustry, tct, reddit3d],
+    description: 'A fast, stateless dashboard of 3D printing industry news.',
+    sources: [threedprint, printingIndustry, tct],
   },
 ];
 

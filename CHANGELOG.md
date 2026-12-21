@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Removed
+
+- All Reddit cards (`reddit`, `localllama`, `redditnews`, `reddit3d`), because Reddit took away its API access. Bookmarked URLs that still list these card IDs keep working; the IDs are ignored.
+
 ### Added
 
 - Umami Cloud analytics (cookieless) for unique visitors, referrers, location and story/discussion click events. It loads from `cloud.umami.is`, which is now allowed in the CSP, and only on the production deployment (`VERCEL_ENV=production`).
