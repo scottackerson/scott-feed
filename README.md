@@ -32,7 +32,7 @@ News card IDs: `trending`, `nyt`, `npr`, `bbc`, `guardian`, `cbs`, `fox`, `aljaz
 
 Politics card IDs: `trending`, `memeorandum`, `politico`, `thehill`, `rollcall`, `guardianpolitics`, `motherjones`, `thenation`, `foxpolitics`, `nationalreview`, `examiner`.
 
-Healthcare card IDs: `trending`, `healthcaredive`, `beckerspayer`, `beckershospital`, `histalk`, `hitconsultant`, `statnews`, `medcity`, `biopharmadive`, `pharmavoice`, `clinicaltrials`, `cmsrules`, `fda`, `kff`.
+Healthcare card IDs: `trending`, `healthcaredive`, `beckerspayer`, `beckershospital`, `hitconsultant`, `statnews`, `medcity`, `biopharmadive`, `pharmavoice`, `clinicaltrials`, `cmsrules`, `fda`, `kff`.
 
 Sports card IDs: `trending`, `nfl`, `nba`, `mlb`, `nhl`, `soccer`, `yahoosports`, `bbcsport`, `guardiansport`.
 

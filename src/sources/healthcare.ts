@@ -44,15 +44,6 @@ export const hitconsultant = rssSource({
   feedUrl: 'https://hitconsultant.net/feed/',
 });
 
-export const histalk = rssSource({
-  id: 'histalk',
-  name: 'HIStalk',
-  code: 'HIS',
-  about: 'HIStalk is a long-running news and opinion site about healthcare information technology. It publishes only a few posts a day.',
-  homepage: 'https://histalk2.com/',
-  feedUrl: 'https://histalk2.com/feed/',
-});
-
 export const statnews = rssSource({
   id: 'statnews',
   name: 'STAT',
